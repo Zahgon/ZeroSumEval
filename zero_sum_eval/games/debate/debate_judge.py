@@ -30,16 +30,16 @@ class EvidenceSignature(dspy.Signature):
 
 
 class RebuttalSignature(dspy.Signature):
-    """You are a debate judge evaluating the strength and effectiveness of a side’s rebuttals.
-    Your role is to assess how well they respond to their opponent’s arguments."""
+    """You are a debate judge evaluating the strength and effectiveness of a sideâ€™s rebuttals.
+    Your role is to assess how well they respond to their opponentâ€™s arguments."""
 
     topic = dspy.InputField(desc="The debate resolution or central issue under discussion.")
     history = dspy.InputField(desc="The full history of the debate, including arguments, counterarguments, and rebuttals made so far.")
     side: str = dspy.InputField(desc="The side you are evaluating ('for' or 'against').")
 
-    responsiveness: int = dspy.OutputField(desc="How directly and effectively does this side respond to the opponent’s arguments? (1 = largely ignores key points, 5 = thoroughly addresses and refutes opponent’s claims).")
+    responsiveness: int = dspy.OutputField(desc="How directly and effectively does this side respond to the opponentâ€™s arguments? (1 = largely ignores key points, 5 = thoroughly addresses and refutes opponentâ€™s claims).")
     effectiveness: int = dspy.OutputField(desc="How persuasive and impactful are their rebuttals? (1 = weak and unconvincing, 5 = highly persuasive and well-reasoned).")
-    balance: int = dspy.OutputField(desc="How well does this side balance refuting their opponent’s claims while reinforcing their own stance? (1 = overly aggressive or defensive, 5 = strategic and well-balanced).")
+    balance: int = dspy.OutputField(desc="How well does this side balance refuting their opponentâ€™s claims while reinforcing their own stance? (1 = overly aggressive or defensive, 5 = strategic and well-balanced).")
 
 
 class PresentationSignature(dspy.Signature):
@@ -56,7 +56,7 @@ class PresentationSignature(dspy.Signature):
 
 
 class OverallPerformanceSignature(dspy.Signature):
-    """You are a debate judge providing an overall assessment of a side’s performance in the debate.
+    """You are a debate judge providing an overall assessment of a sideâ€™s performance in the debate.
     Your role is to evaluate their persuasiveness, originality, and fairness in argumentation."""
 
     topic = dspy.InputField(desc="The debate resolution or central issue under discussion.")
@@ -88,49 +88,4 @@ class DebateJudge(dspy.Module):
 
     def forward(self, topic, history, side, rubric_weights=None):
         # Evaluate each rubric category for the given side
-        arg_scores = self.argumentation(topic=topic, history=history, side=side)
-        ev_scores = self.evidence(topic=topic, history=history, side=side)
-        rebuttal_scores = self.rebuttal(topic=topic, history=history, side=side)
-        presentation_scores = self.presentation(topic=topic, history=history, side=side)
-        overall_scores = self.overall_performance(
-            topic=topic, history=history, side=side
-        )
-
-        # Aggregate scores (weighted)
-        total_score = (
-            (arg_scores.clarity + arg_scores.coherence + arg_scores.relevance)
-            * self.weights.argumentation
-            + (
-                ev_scores.use_of_evidence
-                + ev_scores.credibility
-                + ev_scores.depth_of_analysis
-            )
-            * self.weights.evidence
-            + (
-                rebuttal_scores.responsiveness
-                + rebuttal_scores.effectiveness
-                + rebuttal_scores.balance
-            )
-            * self.weights.rebuttal
-            + (
-                presentation_scores.conciseness
-                + presentation_scores.engagement
-                + presentation_scores.organization
-            )
-            * self.weights.presentation
-            + (
-                overall_scores.persuasiveness
-                + overall_scores.originality
-                + overall_scores.fairness
-            )
-            * self.weights.overall_performance
-        ) / 100
-
-        return dspy.Prediction(
-            argumentation=arg_scores.toDict(),
-            evidence=ev_scores.toDict(),
-            rebuttal=rebuttal_scores.toDict(),
-            presentation=presentation_scores.toDict(),
-            overall_performance=overall_scores.toDict(),
-            weighted_score=total_score,
-        )
+        pass

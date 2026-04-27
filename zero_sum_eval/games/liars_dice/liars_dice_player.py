@@ -32,22 +32,7 @@ class MakeBidSignature(dspy.Signature):
 @METRIC_REGISTRY.register("liars_dice_bid_validation")
 def validate_bid(example, prediction, trace=None):
     """Validate that the bid is properly formatted"""
-    action = prediction.action.strip()
-    if action == "[Call]":
-        return 1
-
-    if not action.startswith("[Bid] "):
-        return 0
-
-    try:
-        _, quantity, face = action.split()
-        quantity = int(quantity)
-        face = int(face)
-        if quantity < 1 or face < 1 or face > 6:
-            return 0
-        return 1
-    except:
-        return 0
+    pass
 
 class MakeBidModule(dspy.Module):
     def __init__(self, module):
@@ -55,21 +40,9 @@ class MakeBidModule(dspy.Module):
         self.make_bid = module(MakeBidSignature)
 
     def forward(self, dice_roll, current_bid, history):
-        return self.make_bid(
-            dice_roll=dice_roll,
-            current_bid=current_bid,
-            history=history
-        )
+        pass
 
 @PLAYER_REGISTRY.register("liars_dice", "liars_dice_player")
 class LiarsDicePlayer(Player):
     def init_actions(self, module: str = "ChainOfThought"):
-        supported_modules = {
-            "ChainOfThought": dspy.ChainOfThought,
-            "Predict": dspy.Predict,
-        }
-        if module not in supported_modules:
-            raise ValueError(f"Module {module} not supported, supported modules are: {supported_modules.keys()}")
-        return {
-            "MakeBid": MakeBidModule(module=supported_modules[module])
-        }
+        pass

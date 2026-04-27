@@ -95,29 +95,10 @@ class GamePoolManager:
             self.logger.info(f"{matchup[0]} vs {matchup[1]}: {freq}")
 
     def _get_player_configs(self):
-        player_definitions = GAME_REGISTRY[self.game.lower()].player_definitions()
-        player_configs = self.game_args.get("players", {}).copy()
-        for player_def in player_definitions:
-            if player_def.player_key not in self.game_args["players"] and not player_def.optional:
-                player_configs[player_def.player_key] = {}
-        return player_configs
+        pass
 
     def _build_game(self, lms: List[str]):
-        player_configs = self._get_player_configs()
-        if len(player_configs) != len(lms):
-            raise ValueError(f"Number of players {len(player_configs)} must match the number of LMs {len(lms)}")
-
-        for (role, player_config), lm in zip(player_configs.items(), lms):
-            if "args" not in player_config:
-                player_config["args"] = {}
-            player_config["args"]["lm"] = self.llm_configs[lm]
-            player_config["args"]["id"] = f"{lm}||{role}"
-            player_config["args"]["action_args"] = self.action_args[lm]
-        config = {
-            **self.game_args,
-            "players": player_configs,
-        }
-        return GAME_REGISTRY.build(self.game, **config)
+        pass
 
 
     def get_next_min_match(self):
@@ -125,49 +106,7 @@ class GamePoolManager:
         return min(self.match_freq.keys(), key=lambda k: self.match_freq[k])
 
     def run_match(self, lms):
-        turn_dir = os.path.join(self.output_dir, MATCH_DIR)
-        for lm in lms:
-            turn_dir += f"{lm}_vs_"
-
-        turn_dir = turn_dir[:-4]
-        turn_dir += f"_{int(time.time())}"
-        os.makedirs(turn_dir, exist_ok=True)
-        game_state = self._build_game(lms=lms)
-        game_manager = GameManager(max_rounds=self.max_rounds_per_match, max_player_attempts=self.max_player_attempts, output_dir=turn_dir, max_time_per_player=self.max_time_per_player)
-
-        matchup_string = ""
-        for player in game_state.players.values():
-            lm, role = player.id.split("||")
-            matchup_string += f"{lm} as {role} VS "
-        matchup_string = matchup_string[:-4]
-        self.logger.info(f"Matchup: {matchup_string}")
-
-        results = game_manager.start(game_state)
-        final_game_state = results["game_state"]
-        player_attempts = results["player_attempts"]
-        player_time_used = results["player_time_used"]
-
-        winner_role = max(final_game_state.get_scores().items(), key=lambda x: x[1])[0]
-
-        # Get the winner's name without the role (ids look like "{lm}||{role}", for example "gpt-4o||white")
-        winner = final_game_state.players[winner_role].id.split("||")[0]
-
-        self.logger.info(f"{winner} won! Final scores: {final_game_state.get_scores()}")
-
-        scores = {}
-        for role, player in final_game_state.players.items():
-            lm, role = player.id.split("||")
-            scores[lm] = {
-                "score": final_game_state.get_scores()[role],
-                "role": role,
-                "attempts": player_attempts[player],
-                "total_time": player_time_used[player],
-            }
-
-        with open(os.path.join(turn_dir, SCORES_FILE), mode='w', newline='') as f:
-            json.dump(scores, f)
-
-        return scores
+        pass
 
     def calculate_wdl(self, scores):
         scores = {lm: result["score"] if result["attempts"] < self.max_player_attempts else -inf for lm, result in scores.items()}

@@ -89,10 +89,7 @@ class ChessGame(GameState):
 
     @classmethod
     def player_definitions(cls) -> List[PlayerDefinition]:
-        return [
-            PlayerDefinition(player_key=WHITE_KEY, actions=["MakeMove"], default_player_class=ChessPlayer),
-            PlayerDefinition(player_key=BLACK_KEY, actions=["MakeMove"], default_player_class=ChessPlayer)
-        ]
+        pass
 
     def display(self) -> None:
         display_str = f"{self.message}\n"

@@ -344,17 +344,14 @@ class PokerGame(GameState):
 
     def _format_cards(self, cards: List[int]) -> str:
         """Convert card integers to a human-readable format."""
-        suits = ['♠', '♥', '♦', '♣']
+        suits = ['â™ ', 'â™¥', 'â™¦', 'â™£']
         ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
         return " ".join(f"{ranks[card % 13]}{suits[card // 13]}" for card in cards)
 
     @classmethod
     def player_definitions(cls) -> List[PlayerDefinition]:
         """Define the players for this game."""
-        return [
-            PlayerDefinition(player_key=player_key, actions=["MakeMove"], default_player_class=PokerPlayer, optional=i >= 2)
-            for i, player_key in enumerate([f"player_{i}" for i in range(10)])
-        ]
+        pass
 
     def display(self) -> str:
         """Return a string representation of the game state."""

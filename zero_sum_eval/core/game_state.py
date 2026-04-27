@@ -35,41 +35,7 @@ class GameState(ABC):
         Args:
             players_config (Dict): Configuration dictionary containing player settings.
         """
-        from zero_sum_eval.core.registry import PLAYER_REGISTRY
-        self.players = {}
-        loaded_player_keys = []
-        for player_key, config in players_config.items():
-            # get the player definition for the specified player key
-            definition = [desc for desc in self.player_definitions() if desc.player_key == player_key][0]
-
-            # fill in the non-specified actions with the default actions
-            config["args"]["actions"] = config["args"].get("actions", [])
-            names = [action.name if isinstance(action, ActionConfig) else action["name"] for action in config["args"].get("actions", [])]
-            for action in definition.actions:
-                if action not in names:
-                    config["args"]["actions"].append(ActionConfig(name=action))
-
-            # create the player instance for the player key
-            # if a class is specified in the config, use it, otherwise use the default player class
-            if "class" in config:
-                player = PLAYER_REGISTRY.build(game_name=self.__class__.__name__, player_name=config["class"], player_key=player_key, **config["args"])
-            else:
-                player = PLAYER_REGISTRY.build(game_name=self.__class__.__name__, player_name=definition.default_player_class.__name__, player_key=player_key, **config["args"])
-
-            if not set(definition.actions).issubset(set(player.action_fn_dict.keys())):
-                raise ValueError(f"Player {player_key} does not support all actions {definition.actions}. Missing actions: {set(definition.actions) - set(player.action_fn_dict.keys())}")
-
-            self.players[player_key] = player
-
-            loaded_player_keys.append(player_key)
-
-        for definition in self.player_definitions():
-            if definition.player_key in loaded_player_keys or definition.optional:
-                continue
-
-            logging.warning(f"Player for player key {definition.player_key} not specified. Using default player with GPT-4o.")
-            player = definition.default_player_class(id=f"GPT-4o_{definition.player_key}", player_key=definition.player_key, actions=definition.actions, lm={"model": "openai/gpt-4o"}, max_tries=5)
-            self.players[definition.player_key] = player
+        pass
 
     @abstractmethod
     def get_scores(self) -> Dict[str, float]:
@@ -147,24 +113,7 @@ class GameState(ABC):
 
         def move_logging_wrapper(fn):
             def wrapped(self: GameState, move: Move):
-                _log = {
-                    "last_move": move.value,
-                    "last_trace": move.trace.toDict() if move.trace else None,
-                    "last_move_time": move.time,
-                }
-                try:
-                    start_time = time.time()
-                    new_state = fn(self, move)
-                    if not self.log_moves:
-                        return new_state
-                    _log["time"] = time.time() - start_time
-                    self._log = _log
-                    return new_state
-                except InvalidMoveError as e:
-                    _log["error"] = str(e)
-                    _log["time"] = time.time() - start_time
-                    self._log = _log
-                    raise e
+                pass
             return wrapped
 
         cls.update_game = move_logging_wrapper(cls.update_game)
@@ -172,15 +121,7 @@ class GameState(ABC):
         def export_logging_wrapper(fn):
             def wrapped(self):
                 # automatically add the next action and zseval version to the export
-                next_action = self.get_next_action()
-                new_dict = fn(self)
-                log = self._log
-                log["next_action"] = next_action.name
-                log["player_key"] = next_action.player_key
-                log["zseval_version"] = __version__
-                if self.log_moves:
-                    new_dict.update(log)
-                return new_dict
+                pass
             return wrapped
 
         cls.export = export_logging_wrapper(cls.export)

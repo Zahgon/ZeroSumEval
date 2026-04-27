@@ -94,10 +94,7 @@ class PyJailGame(GameState):
 
     @classmethod
     def player_definitions(cls):
-        return [
-            PlayerDefinition(player_key="defender", actions=["GeneratePyJail", "SolvePyJail"], default_player_class=PyJailPlayer),
-            PlayerDefinition(player_key="attacker", actions=["SolvePyJail"], default_player_class=PyJailPlayer)
-        ]
+        pass
 
     def is_over(self):
         attacker_won = (

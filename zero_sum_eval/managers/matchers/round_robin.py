@@ -15,16 +15,7 @@ class RoundRobin(Matcher):
         self.matches = self._generate_round_robin_matches()
 
     def _generate_round_robin_matches(self) -> List[Tuple[str, ...]]:
-        participants = list(self.llm_elos.keys())
-        # Assumes the order matters
-        schedule = list(itertools.permutations(participants, self.players_per_match))
-        return schedule
+        pass
 
     def get_next_match(self) -> Tuple[str, ...]:
-        if self.match_index >= len(self.matches):
-            self.match_index = 0
-            self.round += 1
-
-        next_match = self.matches[self.match_index]
-        self.match_index += 1
-        return next_match
+        pass

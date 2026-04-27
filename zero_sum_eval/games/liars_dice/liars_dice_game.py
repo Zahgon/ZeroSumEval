@@ -103,10 +103,7 @@ class LiarsDiceGame(GameState):
     @classmethod
     def player_definitions(cls) -> List[PlayerDefinition]:
         """Define the players for this game"""
-        return [
-            PlayerDefinition(player_key=PLAYER_0_KEY, actions=["MakeBid"], default_player_class=LiarsDicePlayer),
-            PlayerDefinition(player_key=PLAYER_1_KEY, actions=["MakeBid"], default_player_class=LiarsDicePlayer)
-        ]
+        pass
 
     def display(self) -> str:
         """Create a string representation of the game state"""

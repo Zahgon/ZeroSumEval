@@ -19,29 +19,7 @@ class MathQuizDataset(Dataset):
         self.num_examples = num_examples
 
     def _load_examples(self):
-        examples = []
-
-        with open(self.filename, 'r') as f:
-            counter = 0
-            for line in f:
-                examples.append(json.loads(line))
-                counter += 1
-                if counter >= self.num_examples:
-                    break
-
-        return examples
+        pass
 
     def get_dataset(self) -> Iterable[Example]:
-        examples = self._load_examples()
-        dataset = []
-        for example in examples:
-            if self.player_key == TEACHER_KEY:
-                example = Example(target=example['answer'],
-                                  question=example['question']
-                                  ).with_inputs("target")
-            else:
-                example = Example(question=example['question'],
-                                  answer=example['answer']
-                                  ).with_inputs("question")
-            dataset.append(example)
-        return dataset
+        pass

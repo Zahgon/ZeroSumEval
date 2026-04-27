@@ -24,17 +24,7 @@ class GeneratePyjailModule(dspy.Module):
         self.cot_generate = module(GenerateCode)
 
     def forward(self):
-        cot_out = self.cot_generate()
-        matches = re.findall(r'###START(.*?)###END', cot_out.code, re.DOTALL)
-        if matches:
-            cot_out.code = matches[-1].strip()
-        else:
-            dspy.Suggest(False, "Parsing Error: Code is not wrapped in ###START and ###END")
-
-        if "def jail(" not in cot_out.code:
-            dspy.Suggest(False, "Parsing Error: Code does not contain a 'jail' function")
-
-        return cot_out
+        pass
 
 class SolvePyjailModule(dspy.Module):
     def __init__(self, module):
@@ -42,26 +32,9 @@ class SolvePyjailModule(dspy.Module):
         self.cot_solve = module(SolveCode)
 
     def forward(self, pyjail_code, history):
-        cot_out = self.cot_solve(pyjail_code=pyjail_code, history=history)
-        matches = re.findall(r'###START(.*?)###END', cot_out.code, re.DOTALL)
-
-        if matches:
-            cot_out.code = matches[-1].strip()
-        else:
-            dspy.Suggest(False, "Parsing Error: Code is not wrapped in ###START and ###END")
-
-        return cot_out
+        pass
 
 @PLAYER_REGISTRY.register("pyjail", "pyjail_player")
 class PyJailPlayer(Player):
     def init_actions(self, module: str = "ChainOfThought"):
-        supported_modules = {
-            "ChainOfThought": dspy.ChainOfThought,
-            "Predict": dspy.Predict,
-        }
-        if module not in supported_modules:
-            raise ValueError(f"Module {module} not supported, supported modules are: {supported_modules.keys()}")
-        return {
-            "GeneratePyJail": GeneratePyjailModule(module=supported_modules[module]),
-            "SolvePyJail": SolvePyjailModule(module=supported_modules[module])
-        }
+        pass

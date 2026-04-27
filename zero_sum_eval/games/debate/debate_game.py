@@ -62,15 +62,7 @@ class DebateGame(GameState):
         self.verdict = None
 
     def _init_judges(self, judges: List[Dict]) -> None:
-        self.llm_judges = []
-        for lm in judges:
-            lm_args = lm["args"] if "args" in lm else {}
-            if "type" not in lm:
-                llm_model = dspy.LM(model=lm["model"], **lm_args)
-            else:
-                llm_model = LM_REGISTRY.build(lm["type"], **lm_args)
-
-            self.llm_judges.append(llm_model)
+        pass
 
     def update_game(self, move: Move):
         self.history.append(
@@ -156,10 +148,7 @@ class DebateGame(GameState):
 
     @classmethod
     def player_definitions(cls) -> List[PlayerDefinition]:
-        return [
-            PlayerDefinition(player_key=FOR_KEY, actions=["OpeningStatement", "Rebuttal", "ClosingStatement"], default_player_class=DebatePlayer),
-            PlayerDefinition(player_key=AGAINST_KEY, actions=["OpeningStatement", "Rebuttal", "ClosingStatement"], default_player_class=DebatePlayer),
-        ]
+        pass
 
     def display(self) -> str:
         display_str = f"Action: {self.get_next_action().name}, Side: {self.get_next_action().player_key}"

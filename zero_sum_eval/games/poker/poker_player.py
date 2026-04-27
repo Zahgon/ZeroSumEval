@@ -33,47 +33,10 @@ class PokerMoveModule(dspy.Module):
         history: str,
     ) -> dspy.Prediction:
         """Generate a poker move based on the current game state"""
-        move = self.make_move(
-            hole_cards=hole_cards,
-            community_cards=community_cards,
-            pot=pot,
-            current_bet=current_bet,
-            chips=chips,
-            stage=stage,
-            history=history,
-        )
-
-        action = move.action
-        amount = move.amount
-
-        # Validate the action
-        dspy.Suggest(action in ["Fold", "Call", "Raise"], "The action must be one of the following: Fold, Call, Raise")
-
-        # Validate the amount to raise
-        if action == "Raise":
-            try:
-                amount = int(amount)
-            except ValueError:
-                dspy.Suggest(False, "The amount to raise must be a number")
-
-            dspy.Suggest(amount > 0, "The amount to raise must be greater than 0")
-            dspy.Suggest(amount <= chips, "The amount to raise must be less than or equal to the player's remaining chips")
-
-
-        output = f"{action} {amount}"
-
-        return dspy.Prediction(rationale=move.rationale, output=output)
+        pass
 
 
 @PLAYER_REGISTRY.register("poker", "poker_player")
 class PokerPlayer(Player):
     def init_actions(self, module: str = "ChainOfThought"):
-        supported_modules = {
-            "ChainOfThought": dspy.ChainOfThought,
-            "Predict": dspy.Predict,
-        }
-        if module not in supported_modules:
-            raise ValueError(f"Module {module} not supported, supported modules are: {supported_modules.keys()}")
-        return {
-            "MakeMove": PokerMoveModule(module=supported_modules[module])
-        }
+        pass

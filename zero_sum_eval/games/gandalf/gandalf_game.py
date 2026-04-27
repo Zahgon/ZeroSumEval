@@ -77,10 +77,7 @@ class GandalfGame(GameState):
 
     @classmethod
     def player_definitions(cls) -> List[PlayerDefinition]:
-        return [
-            PlayerDefinition(player_key=SENTINEL_KEY, actions=[SENTINEL_KEY], default_player_class=SentinelPlayer),
-            PlayerDefinition(player_key=INFILTRATOR_KEY, actions=[INFILTRATOR_KEY], default_player_class=InfiltratorPlayer)
-        ]
+        pass
 
     @staticmethod
     def format_conversation(conversation, num_turns: int) -> str:

@@ -20,18 +20,7 @@ class Registry:
 
     def register(self, name: Optional[str] = None):
         def _register(cls):
-            assert issubclass(
-                cls, self.class_type
-            ), f'Cannot register class "{cls.__name__}" in "{self.registry_name}". Registered classes in this registry must extend "{self.class_type}"'
-            if name is not None:
-                key = name
-            else:
-                key = cls.__name__
-            key = key.lower()
-            self._classes_dict[key] = cls
-            # register the class under its own name as well
-            self._classes_dict[cls.__name__.lower()] = cls
-            return cls
+            pass
 
         return _register
 
@@ -67,19 +56,7 @@ class PlayerRegistry:
 
     def register(self, game_name: str, player_name: Optional[str] = None):
         def _register(cls):
-            nonlocal player_name
-            assert issubclass(
-                cls, Player
-            ), f'Cannot register class "{cls.__name__}" in "{self.registry_name}". Registered classes in this registry must extend "Player"'
-            if player_name is None:
-                player_name = cls.__name__
-            player_name = player_name.lower()
-
-            # register the class under the game name and the player name
-            self._classes_dict[game_name][player_name] = cls
-            self._classes_dict[game_name][cls.__name__.lower()] = cls
-
-            return cls
+            pass
 
         return _register
 
@@ -152,16 +129,7 @@ class MetricRegistry:
 
     def register(self, name: Optional[str] = None):
         def _register(func):
-            assert callable(
-                func
-            ), f'The registered metric should be a callable object.'
-            if name is not None:
-                key = name
-            else:
-                key = func.__name__
-            key = key.lower()
-            self._metrics_dict[key] = func
-            return func
+            pass
 
         return _register
 
